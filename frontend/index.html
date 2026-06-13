@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShellOps — Dashboard</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand-mark" href="/">
+      <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M4 6h16v2H4V6zm0 5h10v2H4v-2zm0 5h14v2H4v-2z"/>
+        <circle cx="19" cy="6" r="2" fill="var(--accent)"/>
+      </svg>
+      ShellOps
+    </a>
+    <div class="top-bar-center">
+      <h1>Workflow Dashboard</h1>
+      <p id="dashboard-summary" class="dashboard-summary">Loading…</p>
+    </div>
+    <div class="top-bar-actions">
+      <span id="dashboard-refreshed" class="refresh-label">—</span>
+      <a class="btn btn-ghost btn-sm" href="/workflows/run.html?id=sync_workflows">Sync layers</a>
+    </div>
+  </header>
+
+  <main id="shellops-app" data-page="dashboard" class="dashboard-main">
+    <div class="dashboard-toolbar">
+      <div id="dashboard-filters" class="filter-tabs" role="tablist" aria-label="Filter workflows">
+        <button type="button" class="filter-tab is-active" data-filter="all">All</button>
+        <button type="button" class="filter-tab" data-filter="running">Running</button>
+        <button type="button" class="filter-tab" data-filter="failed">Failed</button>
+        <button type="button" class="filter-tab" data-filter="admin">Admin</button>
+      </div>
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button type="button" id="view-cards" class="view-btn is-active" aria-pressed="true">Cards</button>
+        <button type="button" id="view-table" class="view-btn" aria-pressed="false">Table</button>
+      </div>
+    </div>
+
+    <div id="workflow-content">
+      <div id="workflow-grid" class="card-grid">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "$schema": "shellops/manifest/v1",
+  "workflow_id": "hello_world",
+  "title": "Hello World",
+  "category": "demo",
+  "description": "Minimal one-step workflow for verifying ShellOps installation.",
+  "script_path": "scripts/examples/hello_world.sh",
+  "script_args": [],
+  "steps": ["Say hello"],
+  "log_path": "/tmp/shellops-hello_world.log",
+  "tmux_session": "shellops-hello_world",
+  "poll_interval_ms": 1000,
+  "allow_concurrent": false,
+  "env": {},
+  "parameters": [
+    {
+      "name": "dry_run",
+      "type": "boolean",
+      "label": "Dry run",
+      "required": false,
+      "default": true
+    }
+  ]
+}

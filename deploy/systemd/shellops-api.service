@@ -1,0 +1,19 @@
+# Legacy install path — prefer deploy/templates/shellops-api.service.in
+# Render with sed (see docs/deployment.md) before copying to /etc/systemd/system/
+
+[Unit]
+Description=ShellOps FastAPI Backend
+After=network.target
+
+[Service]
+Type=simple
+User=shellops
+Group=shellops
+WorkingDirectory=/opt/shellops
+EnvironmentFile=-/etc/shellops/env
+ExecStart=/usr/bin/python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

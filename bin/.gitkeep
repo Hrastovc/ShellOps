@@ -1,0 +1,2 @@
+# Optional local binaries for core workflows (usually empty).
+# Layer-specific tools (e.g. Real-ESRGAN) belong in user meta repos.

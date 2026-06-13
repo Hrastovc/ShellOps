@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/compose/Dockerfile
+    environment:
+      SHELLOPS_ROOT: /app
+      SHELLOPS_STATE_DIR: /var/lib/shellops
+      SHELLOPS_API_HOST: 0.0.0.0
+      SHELLOPS_API_PORT: 8000
+    volumes:
+      - shellops-state:/var/lib/shellops
+      - /etc/shellops/users.d:/etc/shellops/users.d:ro
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ../../frontend:/srv/frontend:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - api
+
+volumes:
+  shellops-state:

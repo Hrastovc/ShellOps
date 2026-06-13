@@ -1,0 +1,10 @@
+user: example
+unix_user: shellops
+allowed_repo_hosts:
+  - github.com
+layers:
+  - name: example
+    repo: git@github.com:you/meta-example-shellops.git
+    ref: main
+    path: /var/lib/shellops/users/example/layers/example
+    # local_path: /home/dev/meta-example-shellops

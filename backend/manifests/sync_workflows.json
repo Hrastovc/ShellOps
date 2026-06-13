@@ -1,0 +1,32 @@
+{
+  "$schema": "shellops/manifest/v1",
+  "workflow_id": "sync_workflows",
+  "title": "Sync Workflow Layers",
+  "category": "admin",
+  "description": "Run shellops sync to clone or update registered user layer repositories.",
+  "script_path": "scripts/sync_workflows.sh",
+  "script_args": [],
+  "steps": ["Sync layers", "Verify"],
+  "log_path": "/tmp/shellops-sync_workflows.log",
+  "tmux_session": "shellops-sync_workflows",
+  "poll_interval_ms": 2000,
+  "allow_concurrent": false,
+  "env": {},
+  "parameters": [
+    {
+      "name": "user",
+      "type": "string",
+      "label": "ShellOps user",
+      "required": false,
+      "default": "",
+      "placeholder": "you"
+    },
+    {
+      "name": "dry_run",
+      "type": "boolean",
+      "label": "Dry run",
+      "required": false,
+      "default": false
+    }
+  ]
+}

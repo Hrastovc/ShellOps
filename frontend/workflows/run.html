@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShellOps — Run workflow</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand-mark" href="/">ShellOps</a>
+    <h1 id="workflow-title">Workflow</h1>
+  </header>
+
+  <main id="shellops-app" class="workflow-page">
+    <p class="page-intro">
+      <span id="namespace-badge" class="category" hidden></span>
+    </p>
+
+    <section class="panel">
+      <form id="parameter-form" class="parameter-form"></form>
+      <div class="actions">
+        <button id="btn-start" class="btn btn-primary" type="button">Start</button>
+        <button id="btn-stop" class="btn btn-danger" type="button" disabled>Stop</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="progress-header">
+        <span id="progress-pct">0%</span>
+        <span class="timers">
+          <span>Elapsed: <strong id="elapsed-time">—</strong></span>
+          <span>ETA: <strong id="eta-time">—</strong></span>
+        </span>
+      </div>
+      <div class="progress-bar-track"><div id="progress-bar" class="progress-bar-fill"></div></div>
+      <p id="status-message" class="status-message">Idle</p>
+      <ol id="step-list" class="step-list"></ol>
+      <pre id="log-tail" class="log-tail"></pre>
+    </section>
+  </main>
+
+  <script>
+    window.SHELLOPS_CONFIG = {
+      workflowId: new URLSearchParams(window.location.search).get("id"),
+    };
+  </script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

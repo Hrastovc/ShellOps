@@ -1,0 +1,46 @@
+{
+  "$schema": "shellops/manifest/v1",
+  "workflow_id": "video_upscale",
+  "title": "Video Upscaler (layer example)",
+  "category": "video",
+  "description": "Example GPU workflow — customize paths and env for your host.",
+  "script_path": "scripts/video_upscale.sh",
+  "script_args": [],
+  "steps": [
+    "Frame Extraction",
+    "Optional Downscale",
+    "AI Upscale",
+    "Video Remux"
+  ],
+  "log_path": "/tmp/shellops-video_upscale.log",
+  "tmux_session": "shellops-video_upscale",
+  "poll_interval_ms": 2000,
+  "allow_concurrent": false,
+  "env": {
+    "SHELLOPS_ESRGAN_BIN": "/usr/local/bin/realesrgan-ncnn-vulkan"
+  },
+  "parameters": [
+    {
+      "name": "input",
+      "type": "string",
+      "label": "Input video",
+      "required": true,
+      "placeholder": "/path/to/input.mp4"
+    },
+    {
+      "name": "output",
+      "type": "string",
+      "label": "Output video",
+      "required": true,
+      "placeholder": "/path/to/output.mp4"
+    },
+    {
+      "name": "downscale_pct",
+      "type": "select",
+      "label": "Pre-downscale",
+      "required": false,
+      "default": "0",
+      "options": ["0", "50"]
+    }
+  ]
+}

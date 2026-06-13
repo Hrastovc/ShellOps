@@ -1,0 +1,25 @@
+{
+  "$schema": "shellops/manifest/v1",
+  "workflow_id": "disk_report",
+  "title": "Disk Report",
+  "category": "demo",
+  "description": "Write a df report to /tmp for quick host diagnostics.",
+  "script_path": "scripts/examples/disk_report.sh",
+  "script_args": [],
+  "steps": ["Collect disk usage", "Write report"],
+  "log_path": "/tmp/shellops-disk_report.log",
+  "tmux_session": "shellops-disk_report",
+  "poll_interval_ms": 1500,
+  "allow_concurrent": false,
+  "env": {},
+  "parameters": [
+    {
+      "name": "output_path",
+      "type": "string",
+      "label": "Output file",
+      "required": false,
+      "default": "/tmp/shellops-disk-report.txt",
+      "placeholder": "/tmp/shellops-disk-report.txt"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "shellops/manifest/v1",
+  "workflow_id": "folder_hash",
+  "title": "Folder Hash",
+  "category": "demo",
+  "description": "Hash files under a directory with staged progress updates.",
+  "script_path": "scripts/examples/folder_hash.sh",
+  "script_args": ["."],
+  "steps": ["Scan files", "Hash files", "Complete"],
+  "log_path": "/tmp/shellops-folder_hash.log",
+  "tmux_session": "shellops-folder_hash",
+  "poll_interval_ms": 2000,
+  "allow_concurrent": false,
+  "env": {},
+  "parameters": [
+    {
+      "name": "target_dir",
+      "type": "string",
+      "label": "Directory",
+      "required": false,
+      "default": ".",
+      "placeholder": "."
+    }
+  ]
+}

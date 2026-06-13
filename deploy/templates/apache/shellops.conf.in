@@ -1,0 +1,27 @@
+# Apache site config for ShellOps
+# Substitute @SHELLOPS_ROOT@ and @SHELLOPS_SERVER_NAME@ before install:
+#   sed -e 's|@SHELLOPS_ROOT@|/opt/shellops|g' \
+#       -e 's|@SHELLOPS_SERVER_NAME@|shellops.local|g' \
+#       deploy/templates/apache/shellops.conf.in | sudo tee /etc/apache2/sites-available/shellops.conf
+
+<VirtualHost *:80>
+    ServerName @SHELLOPS_SERVER_NAME@
+
+    DocumentRoot @SHELLOPS_ROOT@/frontend
+
+    <Directory @SHELLOPS_ROOT@/frontend>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    ProxyPreserveHost On
+    ProxyPass        /api/ http://127.0.0.1:8000/api/
+    ProxyPassReverse /api/ http://127.0.0.1:8000/api/
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    ErrorLog  ${APACHE_LOG_DIR}/shellops-error.log
+    CustomLog ${APACHE_LOG_DIR}/shellops-access.log combined
+</VirtualHost>

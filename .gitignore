@@ -1,0 +1,34 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime / local state
+/tmp/
+*.log
+/var/lib/shellops/
+
+# User layer clones (host-local)
+layers/
+users/
+
+# Editor / OS
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+*~
+
+# Local overrides (keep secrets and machine paths out of git)
+.env
+.env.*
+!.env.example
+local.env
+
+# Deploy keys
+*.pem
+id_*_deploy

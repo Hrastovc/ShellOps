@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shellops.dev/schemas/manifest.v1.json",
+  "title": "ShellOps Workflow Manifest v1",
+  "type": "object",
+  "required": [
+    "workflow_id",
+    "title",
+    "category",
+    "script_path",
+    "steps",
+    "log_path",
+    "tmux_session"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "workflow_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "script_path": { "type": "string", "minLength": 1 },
+    "script_args": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "log_path": {
+      "type": "string",
+      "pattern": "^/tmp/"
+    },
+    "tmux_session": { "type": "string", "minLength": 1 },
+    "poll_interval_ms": { "type": "integer", "minimum": 100 },
+    "allow_concurrent": { "type": "boolean" },
+    "env": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "label"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "type": {
+            "type": "string",
+            "enum": ["string", "number", "boolean", "select"]
+          },
+          "label": { "type": "string" },
+          "required": { "type": "boolean" },
+          "default": {},
+          "options": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "placeholder": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

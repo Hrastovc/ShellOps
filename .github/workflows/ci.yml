@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Bash syntax check
+        run: bash -n scripts/examples/*.sh scripts/sync_workflows.sh scripts/lib/log_tokens.sh
+
+      - name: Validate manifests
+        env:
+          SHELLOPS_ROOT: ${{ github.workspace }}
+        run: python3 -m shellops validate
+
+      - name: Pytest
+        env:
+          SHELLOPS_ROOT: ${{ github.workspace }}
+        run: pytest -q

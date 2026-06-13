@@ -1,0 +1,5 @@
+:80 {
+    root * /srv/frontend
+    reverse_proxy /api/* api:8000
+    file_server
+}
